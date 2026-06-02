@@ -1,0 +1,1 @@
+int bomb_near_count (MatrizJogo mj, Ponto p)
