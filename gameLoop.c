@@ -42,10 +42,18 @@ int bomb_play(MatrizJogo mj) {
     return select_cell(mj);
 }
 
-void end_game(MatrizJogo mj) {
+int end_game(MatrizJogo mj) {
     clear_screen();
     print_full_game(mj);
     end_screen();
+    return 0;
+}
+
+int win_game(MatrizJogo mj) {
+    clear_screen();
+    print_full_game(mj);
+    win_screen();
+    return 0;
 }
 
 void start_game() {
@@ -66,19 +74,21 @@ void start_game() {
         print_game(mj);
         print_jogadas();
         scanf("%d", &j);
-        if (check_win(mj)) {
-            running = 0;
-        }
+        
         switch (j) {
             case 0:
+            
                 if (!bomb_play(mj)) {
-                    end_game(mj);
-                    running = 0;
+                    running = end_game(mj);
                 }
                 break;
 
             case 1:
                 flag_play(mj);
+                if (check_win(mj)) {
+                    printf("asd");
+                    running = win_game(mj);
+                }
                 break;
 
             default:

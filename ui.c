@@ -40,22 +40,29 @@ void print_game(MatrizJogo mj) {
                 printf(GRAY "[ ]" RESET);
             }
             else {
-                int bomb_near = bomb_near_count(mj, mj[i][j]);
 
-                if (bomb_near == 0) {
-                    printf("[0]");
-                }
-                else if (bomb_near == 1) {
-                    printf(GREEN "[1]" RESET);
-                }
-                else if (bomb_near == 2) {
-                    printf(YELLOW "[2]" RESET);
-                }
-                else if (bomb_near == 3) {
-                    printf(MAGENTA "[3]" RESET);
+                if (mj[i][j].bomb){
+                        printf(GRAY "[ ]" RESET);
                 }
                 else {
-                    printf("[%d]", bomb_near);
+
+                    int bomb_near = bomb_near_count(mj, mj[i][j]);
+
+                    if (bomb_near == 0) {
+                        printf("[0]");
+                    }
+                    else if (bomb_near == 1) {
+                        printf(GREEN "[1]" RESET);
+                    }
+                    else if (bomb_near == 2) {
+                        printf(YELLOW "[2]" RESET);
+                    }
+                    else if (bomb_near >= 3) {
+                        printf(MAGENTA "[3]" RESET);
+                    }
+                    else {
+                        printf("[%d]", bomb_near);
+                    }
                 }
             }
             
@@ -106,8 +113,13 @@ void print_full_game(MatrizJogo mj) {
 }
 
 void end_screen() {
-    printf(RED "============================\n" RESET);
-    printf(RED"           YOU LOST          \n" RESET);
-    printf(RED "============================\n" RESET);
+    printf(RED "  ===============================\n" RESET);
+    printf(RED"                YOU LOST          \n" RESET);
+    printf(RED "  ===============================\n" RESET);
+}
 
+void win_screen() {
+    printf(GREEN "  ===============================\n" RESET);
+    printf(GREEN"               YOU WON            \n" RESET);
+    printf(GREEN "  ===============================\n" RESET);
 }

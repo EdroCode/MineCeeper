@@ -29,8 +29,11 @@ void clear_screen();
 void print_jogadas();
 void place_flag(MatrizJogo mj);
 int select_cell(MatrizJogo mj);
-void end_game(MatrizJogo mj);
-void end_screen();
 int check_win (MatrizJogo mj);
+void end_screen();
+int end_game(MatrizJogo mj);
+void win_screen();
+int win_game(MatrizJogo mj);
+
 
 #endif
