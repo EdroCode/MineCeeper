@@ -4,11 +4,11 @@
 #include <stdbool.h>
 
 #define SIZE 10
-#define BOMBS 5
 
 typedef struct Ponto {
     bool bomb;
     bool flag;
+    bool revealed;
     int x;
     int y;
 } Ponto;
@@ -28,5 +28,9 @@ void print_game(MatrizJogo mj);
 void clear_screen();
 void print_jogadas();
 void place_flag(MatrizJogo mj);
+int select_cell(MatrizJogo mj);
+void end_game(MatrizJogo mj);
+void end_screen();
+int check_win (MatrizJogo mj);
 
 #endif

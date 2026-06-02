@@ -8,6 +8,7 @@
 
 
 int main () {
+    clear_screen();
     start_game();
     return 0;
 }

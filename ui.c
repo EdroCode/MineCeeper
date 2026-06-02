@@ -4,6 +4,7 @@
 
 #define RED "\033[31m"
 #define GREEN "\033[32m"
+#define GRAY "\033[90m"
 #define YELLOW "\033[33m"
 #define CYAN "\033[36m"
 #define WHITE "\033[37m"
@@ -12,10 +13,8 @@
 
 
 void print_jogadas () {
-    printf("\n-----\n");
-    printf("Revelar Ponto [0]\n");
-    printf("Colocar Bandeira [1]\n");
-    printf("-----\n");
+    printf("\n  Select [0] - ");
+    printf("Place Bandeira [1]\n");
 }
 
 void clear_screen() {
@@ -37,27 +36,26 @@ void print_game(MatrizJogo mj) {
             if (mj[i][j].flag) {
                 printf(CYAN "[⚑]" RESET);
             }
+            else if (!mj[i][j].revealed) {
+                printf(GRAY "[ ]" RESET);
+            }
             else {
-
                 int bomb_near = bomb_near_count(mj, mj[i][j]);
-    
-                switch (bomb_near) {
-    
-                    case 1:
-                        printf(GREEN "[%d]" RESET, bomb_near);
-                        break;
-    
-                    case 2:
-                        printf(YELLOW "[%d]" RESET, bomb_near);
-                        break;
-    
-                    case 3:
-                        printf(MAGENTA "[%d]" RESET, bomb_near);
-                        break;
-    
-                    default:
-                        printf("[ ]");
-                        break;
+
+                if (bomb_near == 0) {
+                    printf("[0]");
+                }
+                else if (bomb_near == 1) {
+                    printf(GREEN "[1]" RESET);
+                }
+                else if (bomb_near == 2) {
+                    printf(YELLOW "[2]" RESET);
+                }
+                else if (bomb_near == 3) {
+                    printf(MAGENTA "[3]" RESET);
+                }
+                else {
+                    printf("[%d]", bomb_near);
                 }
             }
             
@@ -67,7 +65,7 @@ void print_game(MatrizJogo mj) {
 }
 
 // Da print do jogo todo com tudo revelado, usado quando o jogador perde 
-void printFullGame(MatrizJogo mj) {
+void print_full_game(MatrizJogo mj) {
 
     printf("   ");
     for (int k = 0; k < SIZE; k++) {
@@ -82,28 +80,34 @@ void printFullGame(MatrizJogo mj) {
                 printf(RED "[@]" RESET);
             } else {
 
+            
                 int bomb_near = bomb_near_count(mj, mj[i][j]);
 
-                switch (bomb_near) {
-
-                    case 1:
-                        printf(GREEN "[%d]" RESET, bomb_near);
-                        break;
-
-                    case 2:
-                        printf(YELLOW "[%d]" RESET, bomb_near);
-                        break;
-
-                    case 3:
-                        printf(MAGENTA "[%d]" RESET, bomb_near);
-                        break;
-
-                    default:
-                        printf("[ ]");
-                        break;
+                if (bomb_near == 0) {
+                    printf("[0]");
                 }
+                else if (bomb_near == 1) {
+                    printf(GREEN "[1]" RESET);
+                }
+                else if (bomb_near == 2) {
+                    printf(YELLOW "[2]" RESET);
+                }
+                else if (bomb_near >= 3) {
+                    printf(MAGENTA "[3]" RESET);
+                }
+                else {
+                    printf("[%d]", bomb_near);
+                }
+            
             }
         }
         printf("\n");
     }
+}
+
+void end_screen() {
+    printf(RED "============================\n" RESET);
+    printf(RED"           YOU LOST          \n" RESET);
+    printf(RED "============================\n" RESET);
+
 }
